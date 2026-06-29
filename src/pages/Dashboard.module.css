@@ -1,0 +1,328 @@
+.page {
+  min-height: 100vh;
+  padding: 28px 32px 36px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  gap: 24px;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pageTitle {
+  font-size: 32px;
+  font-weight: 800;
+}
+
+.pageSubtitle {
+  color: var(--text-muted);
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.statusCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.statusCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.statusIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  background: rgba(124, 58, 237, 0.12);
+  color: var(--purple);
+}
+
+.statusInfo {
+  display: grid;
+  gap: 6px;
+}
+
+.statusLabel {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.statusValue {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.badgeConnected {
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--mint);
+}
+
+.badgeDisconnected {
+  background: rgba(239, 68, 68, 0.12);
+  color: var(--red);
+}
+
+.mainGrid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 22px;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.cardTitle {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.cardMeta {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.calendar {
+  display: grid;
+  gap: 18px;
+}
+
+.calendarHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.calendarDay {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 13px;
+  color: var(--text);
+}
+
+.calendarBody {
+  display: grid;
+  gap: 12px;
+}
+
+.timeRow {
+  display: grid;
+  grid-template-columns: 82px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.timeLabel {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.slot {
+  display: grid;
+  gap: 10px;
+}
+
+.slotItem {
+  background: rgba(37, 211, 102, 0.08);
+  border: 1px solid rgba(37, 211, 102, 0.18);
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  display: grid;
+  gap: 8px;
+}
+
+.slotItem.secondary {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.slotTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.slotService {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.clientName {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.clientPhone {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.slotStatus {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mint);
+}
+
+.rightColumn {
+  display: grid;
+  gap: 20px;
+}
+
+.summaryCard {
+  display: grid;
+  gap: 14px;
+  padding: 24px;
+}
+
+.summaryValue {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.summaryLabel {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.miniCard {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-xl);
+  padding: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.miniCardTitle {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.miniCardText {
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.quickMessages {
+  display: grid;
+  gap: 14px;
+}
+
+.messageItem {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.messageHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.messageTitle {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.messageBody {
+  color: var(--text-muted);
+  font-size: 13px;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+.messageActions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.messageTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--purple);
+  background: rgba(124, 58, 237, 0.12);
+}
+
+.buttonSmall {
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+@media (max-width: 1000px) {
+  .mainGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .statusCards {
+    grid-template-columns: 1fr;
+  }
+}

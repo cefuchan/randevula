@@ -1,0 +1,78 @@
+/* ===== Randevula — Global Styles ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Palette */
+  --bg:            #080C18;
+  --surface:       #111827;
+  --card:          #1A2235;
+  --card-hover:    #1F2A40;
+  --border:        rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  /* Brand */
+  --purple:        #7C3AED;
+  --purple-hover:  #6D28D9;
+  --purple-light:  #A78BFA;
+  --purple-glow:   rgba(124, 58, 237, 0.15);
+  --purple-border: rgba(124, 58, 237, 0.35);
+
+  /* Semantic */
+  --mint:          #10B981;
+  --mint-bg:       rgba(16, 185, 129, 0.1);
+  --mint-border:   rgba(16, 185, 129, 0.3);
+  --amber:         #FBBF24;
+  --amber-bg:      rgba(251, 191, 36, 0.1);
+  --red:           #EF4444;
+  --red-bg:        rgba(239, 68, 68, 0.1);
+  --wa:            #25D366;
+  --wa-bg:         rgba(37, 211, 102, 0.1);
+  --wa-border:     rgba(37, 211, 102, 0.3);
+
+  /* Typography */
+  --text:          #F1F5F9;
+  --text-muted:    #64748B;
+  --text-subtle:   #94A3B8;
+
+  /* Misc */
+  --radius-sm:     6px;
+  --radius:        10px;
+  --radius-lg:     14px;
+  --radius-xl:     20px;
+
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* Focus */
+:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: 2px;
+}
+
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; }
+input, textarea { font-family: inherit; }

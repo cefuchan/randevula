@@ -1,0 +1,56 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 500;
+  transition: background 0.15s, transform 0.1s, opacity 0.15s;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Variants */
+.primary {
+  background: var(--purple);
+  color: #fff;
+}
+.primary:hover:not(:disabled) { background: var(--purple-hover); }
+
+.ghost {
+  background: transparent;
+  color: var(--text-subtle);
+  border: 1px solid var(--border-strong);
+}
+.ghost:hover:not(:disabled) {
+  background: var(--card);
+  color: var(--text);
+}
+
+.danger {
+  background: var(--red-bg);
+  color: var(--red);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+.danger:hover:not(:disabled) { background: rgba(239, 68, 68, 0.18); }
+
+.whatsapp {
+  background: var(--wa-bg);
+  color: var(--wa);
+  border: 1px solid var(--wa-border);
+}
+.whatsapp:hover:not(:disabled) { background: rgba(37, 211, 102, 0.18); }
+
+/* Sizes */
+.sm { padding: 6px 14px; font-size: 13px; }
+.md { padding: 10px 20px; font-size: 14px; }
+.lg { padding: 13px 28px; font-size: 15px; font-weight: 600; }
+
+/* Modifiers */
+.fullWidth { width: 100%; }
+
+.icon { display: flex; align-items: center; font-size: 18px; }

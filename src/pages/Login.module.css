@@ -1,0 +1,368 @@
+/* ── Layout ── */
+.page {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+/* ── Left ── */
+.left {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 32px 48px 48px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+  transition: color 0.15s;
+  margin-bottom: 48px;
+  width: fit-content;
+}
+
+.backLink:hover { color: var(--text); }
+
+.leftContent {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  max-width: 440px;
+}
+
+.leftTitle {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+  margin-top: 8px;
+}
+
+.leftSub {
+  font-size: 15px;
+  color: var(--text-subtle);
+  line-height: 1.7;
+}
+
+/* Testimonial */
+.testimonial {
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--purple);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.quote {
+  font-size: 14px;
+  color: var(--text-subtle);
+  line-height: 1.7;
+  font-style: italic;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.authorAvatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--purple);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+.authorName {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.authorRole {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+/* Trust badges */
+.trustBadges {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 5px 12px;
+  font-size: 12px;
+  color: var(--text-subtle);
+}
+
+.badge i { font-size: 14px; color: var(--purple-light); }
+
+/* ── Right ── */
+.right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+  background: var(--bg);
+}
+
+.formCard {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab {
+  flex: 1;
+  padding: 16px;
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+
+.tab:hover { color: var(--text); background: var(--card); }
+
+.tabActive {
+  color: var(--text);
+  border-bottom: 2px solid var(--purple);
+  margin-bottom: -1px;
+}
+
+/* Form body */
+.formBody {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.formHead h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.formHead p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.forgotRow {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -4px;
+}
+
+.forgot {
+  font-size: 12px;
+  color: var(--purple-light);
+  cursor: pointer;
+}
+
+.forgot:hover { text-decoration: underline; }
+
+/* Select field */
+.field { display: flex; flex-direction: column; gap: 6px; }
+
+.selectLabel {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-subtle);
+}
+
+.selectWrap { position: relative; }
+
+.selectIcon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 17px;
+  pointer-events: none;
+}
+
+.selectArrow {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 16px;
+  pointer-events: none;
+}
+
+.select {
+  width: 100%;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 11px 36px 11px 40px;
+  font-size: 14px;
+  color: var(--text);
+  outline: none;
+  appearance: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.select:focus {
+  border-color: var(--purple);
+  box-shadow: 0 0 0 3px var(--purple-glow);
+}
+
+.selectError { border-color: var(--red) !important; }
+
+.fieldError {
+  font-size: 12px;
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Integration */
+.integration {
+  display: grid;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.integrationTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.apiStatus {
+  font-size: 13px;
+  margin-top: -8px;
+  margin-bottom: 8px;
+}
+
+.apiActive {
+  color: var(--mint);
+}
+
+.apiInactive {
+  color: var(--text-muted);
+}
+
+.callBox {
+  background: rgba(37, 211, 102, 0.08);
+  border: 1px solid rgba(37, 211, 102, 0.18);
+  border-radius: var(--radius-xl);
+  padding: 18px 22px;
+  display: grid;
+  gap: 8px;
+}
+
+.callLabel {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--mint);
+}
+
+.callPhone {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.callNote {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.divider hr {
+  flex: 1;
+  border: none;
+  border-top: 1px solid var(--border);
+}
+
+.divider span {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Terms */
+.terms {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.6;
+}
+
+.terms a {
+  color: var(--purple-light);
+}
+
+.terms a:hover { text-decoration: underline; }
+
+/* ── Responsive ── */
+@media (max-width: 860px) {
+  .page { grid-template-columns: 1fr; }
+  .left { display: none; }
+  .right { padding: 32px 20px; }
+}
