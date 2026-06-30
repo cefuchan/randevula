@@ -1,42 +1,43 @@
-.field { display: flex; flex-direction: column; gap: 6px; }
+.field { display: flex; flex-direction: column; gap: 10px; }
 
 .label {
   font-size: 13px;
-  font-weight: 500;
-  color: var(--text-subtle);
+  font-weight: 600;
+  color: var(--text);
 }
 
 .inputWrap { position: relative; }
 
 .input {
   width: 100%;
-  background: var(--card);
-  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  border: 1px solid rgba(17, 24, 39, 0.12);
   border-radius: var(--radius);
-  padding: 11px 14px;
-  font-size: 14px;
+  padding: 16px 18px;
+  font-size: 15px;
   color: var(--text);
   outline: none;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
-.input::placeholder { color: var(--text-muted); }
+.input::placeholder { color: var(--text-subtle); }
 
 .input:focus {
-  border-color: var(--purple);
-  box-shadow: 0 0 0 3px var(--purple-glow);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 8px rgba(17, 24, 39, 0.08);
+  background: #ffffff;
 }
 
 .input.hasError {
   border-color: var(--red);
-  box-shadow: 0 0 0 3px var(--red-bg);
+  box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.12);
 }
 
-.withIcon { padding-left: 40px; }
+.withIcon { padding-left: 44px; }
 
 .inputIcon {
   position: absolute;
-  left: 12px;
+  left: 14px;
   top: 50%;
   transform: translateY(-50%);
   color: var(--text-muted);

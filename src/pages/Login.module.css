@@ -1,28 +1,28 @@
 /* ── Layout ── */
 .page {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1.08fr 0.92fr;
   min-height: 100vh;
+  background: var(--bg);
 }
 
 /* ── Left ── */
 .left {
-  background: var(--surface);
-  border-right: 1px solid var(--border);
-  padding: 32px 48px 48px;
+  padding: 64px 72px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   position: relative;
 }
 
 .backLink {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13px;
+  gap: 10px;
+  font-size: 14px;
   color: var(--text-muted);
-  transition: color 0.15s;
-  margin-bottom: 48px;
+  transition: color 0.2s ease;
+  margin-bottom: 52px;
   width: fit-content;
 }
 
@@ -33,72 +33,71 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 24px;
-  max-width: 440px;
+  gap: 32px;
+  max-width: 540px;
 }
 
 .leftTitle {
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: -0.5px;
-  line-height: 1.25;
-  margin-top: 8px;
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  line-height: 1.05;
+  color: var(--text);
 }
 
 .leftSub {
-  font-size: 15px;
-  color: var(--text-subtle);
-  line-height: 1.7;
+  font-size: 16px;
+  color: var(--text-muted);
+  line-height: 1.8;
+  max-width: 460px;
 }
 
 /* Testimonial */
 .testimonial {
-  background: var(--card);
-  border: 1px solid var(--border-strong);
-  border-left: 3px solid var(--purple);
-  border-radius: var(--radius-lg);
-  padding: 20px 22px;
+  background: var(--surface);
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  border-radius: calc(var(--radius-xl) + 6px);
+  padding: 28px 32px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
 }
 
 .quote {
-  font-size: 14px;
-  color: var(--text-subtle);
-  line-height: 1.7;
-  font-style: italic;
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.8;
+  font-style: normal;
 }
 
 .author {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .authorAvatar {
-  width: 36px;
-  height: 36px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
-  background: var(--purple);
+  background: var(--card-hover);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 700;
-  color: white;
-  flex-shrink: 0;
+  color: var(--text);
 }
 
 .authorName {
-  font-size: 13px;
-  font-weight: 600;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .authorRole {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-muted);
-  margin-top: 1px;
+  margin-top: 2px;
 }
 
 /* Trust badges */
@@ -111,16 +110,16 @@
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 100px;
-  padding: 5px 12px;
-  font-size: 12px;
-  color: var(--text-subtle);
+  gap: 8px;
+  background: var(--card-hover);
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--text);
 }
 
-.badge i { font-size: 14px; color: var(--purple-light); }
+.badge i { font-size: 14px; color: var(--text-muted); }
 
 /* ── Right ── */
 .right {
@@ -128,61 +127,34 @@
   align-items: center;
   justify-content: center;
   padding: 48px 32px;
-  background: var(--bg);
 }
 
 .formCard {
   width: 100%;
-  max-width: 420px;
+  max-width: 520px;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
+  border: 1px solid rgba(17, 24, 39, 0.08);
+  border-radius: calc(var(--radius-xl) + 4px);
   overflow: hidden;
+  box-shadow: 0 38px 100px rgba(17, 24, 39, 0.08);
 }
 
-/* Tabs */
-.tabs {
-  display: flex;
-  border-bottom: 1px solid var(--border);
-}
-
-.tab {
-  flex: 1;
-  padding: 16px;
-  background: transparent;
-  border: none;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-muted);
-  cursor: pointer;
-  transition: color 0.15s, background 0.15s;
-}
-
-.tab:hover { color: var(--text); background: var(--card); }
-
-.tabActive {
-  color: var(--text);
-  border-bottom: 2px solid var(--purple);
-  margin-bottom: -1px;
-}
-
-/* Form body */
 .formBody {
-  padding: 28px;
+  padding: 44px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 24px;
 }
 
 .formHead h3 {
-  font-size: 18px;
-  font-weight: 600;
+  font-size: 28px;
+  font-weight: 800;
 }
 
 .formHead p {
-  font-size: 13px;
+  font-size: 15px;
   color: var(--text-muted);
-  margin-top: 4px;
+  margin-top: 8px;
 }
 
 .form {
@@ -205,7 +177,7 @@
 
 .forgot {
   font-size: 12px;
-  color: var(--purple-light);
+  color: var(--text-muted);
   cursor: pointer;
 }
 
@@ -245,24 +217,22 @@
 .select {
   width: 100%;
   background: var(--card);
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 11px 36px 11px 40px;
-  font-size: 14px;
+  padding: 12px 38px 12px 42px;
+  font-size: 15px;
   color: var(--text);
   outline: none;
   appearance: none;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition: border-color 0.2s, box-shadow 0.2s;
   font-family: inherit;
   cursor: pointer;
 }
 
 .select:focus {
-  border-color: var(--purple);
-  box-shadow: 0 0 0 3px var(--purple-glow);
+  border-color: var(--text);
+  box-shadow: 0 0 0 6px rgba(15, 23, 42, 0.08);
 }
-
-.selectError { border-color: var(--red) !important; }
 
 .fieldError {
   font-size: 12px;
@@ -292,7 +262,7 @@
 }
 
 .apiActive {
-  color: var(--mint);
+  color: var(--text);
 }
 
 .apiInactive {
@@ -300,8 +270,8 @@
 }
 
 .callBox {
-  background: rgba(37, 211, 102, 0.08);
-  border: 1px solid rgba(37, 211, 102, 0.18);
+  background: var(--card-hover);
+  border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   padding: 18px 22px;
   display: grid;
@@ -313,7 +283,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--mint);
+  color: var(--text-muted);
 }
 
 .callPhone {
@@ -346,6 +316,32 @@
   white-space: nowrap;
 }
 
+.success {
+  font-size: 13px;
+  color: var(--text);
+  background: var(--card-hover);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.secondaryButton {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.secondaryButton:hover {
+  background: var(--card);
+}
+
 /* Terms */
 .terms {
   font-size: 12px;
@@ -355,7 +351,7 @@
 }
 
 .terms a {
-  color: var(--purple-light);
+  color: var(--text);
 }
 
 .terms a:hover { text-decoration: underline; }

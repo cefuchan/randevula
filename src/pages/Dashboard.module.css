@@ -54,8 +54,8 @@
   display: grid;
   place-items: center;
   font-size: 18px;
-  background: rgba(124, 58, 237, 0.12);
-  color: var(--purple);
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--text);
 }
 
 .statusInfo {
@@ -84,13 +84,13 @@
 }
 
 .badgeConnected {
-  background: rgba(16, 185, 129, 0.12);
-  color: var(--mint);
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--text);
 }
 
 .badgeDisconnected {
-  background: rgba(239, 68, 68, 0.12);
-  color: var(--red);
+  background: rgba(15, 23, 42, 0.06);
+  color: var(--text);
 }
 
 .mainGrid {
@@ -172,8 +172,8 @@
 }
 
 .slotItem {
-  background: rgba(37, 211, 102, 0.08);
-  border: 1px solid rgba(37, 211, 102, 0.18);
+  background: var(--card-hover);
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 14px 16px;
   display: grid;
@@ -181,8 +181,8 @@
 }
 
 .slotItem.secondary {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(15, 23, 42, 0.08);
 }
 
 .slotTop {
@@ -210,7 +210,7 @@
 .slotStatus {
   font-size: 12px;
   font-weight: 700;
-  color: var(--mint);
+  color: var(--text);
 }
 
 .rightColumn {
@@ -236,8 +236,8 @@
 }
 
 .miniCard {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--card-hover);
+  border: 1px solid var(--border);
   border-radius: var(--radius-xl);
   padding: 18px;
   display: grid;
@@ -301,8 +301,8 @@
   border-radius: 999px;
   font-size: 12px;
   font-weight: 600;
-  color: var(--purple);
-  background: rgba(124, 58, 237, 0.12);
+  color: var(--text-muted);
+  background: var(--card-hover);
 }
 
 .buttonSmall {

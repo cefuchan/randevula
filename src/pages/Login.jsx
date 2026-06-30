@@ -5,83 +5,151 @@ import Button from '../components/Button.jsx'
 import Input from '../components/Input.jsx'
 import styles from './Login.module.css'
 
-/* ─── Tab: Giriş ─── */
-function LoginForm({ onSuccess }) {
-  const [form, setForm] = useState({ email: '', password: '' })
+const apiBase = import.meta.env.VITE_API_BASE_URL || ''
+
+function LoginForm({ onLogin }) {
+  const [form, setForm] = useState({ phone: '', otp: '', step: 'request' })
   const [errors, setErrors] = useState({})
   const [loading, setLoading] = useState(false)
+  const [successMessage, setSuccessMessage] = useState('')
 
-  const validate = () => {
+  const validateRequest = () => {
     const e = {}
-    if (!form.email) e.email = 'E-posta gerekli'
-    else if (!/\S+@\S+\.\S+/.test(form.email)) e.email = 'Geçerli bir e-posta girin'
-    if (!form.password) e.password = 'Şifre gerekli'
-    else if (form.password.length < 6) e.password = 'En az 6 karakter olmalı'
+    if (!form.phone) e.phone = 'Telefon numarası gerekli'
+    else if (!/^\+\d{10,15}$/.test(form.phone)) e.phone = 'Uluslararası formatta girin, örn: +905321234567'
     return e
   }
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    const e2 = validate()
-    if (Object.keys(e2).length) { setErrors(e2); return }
-    setLoading(true)
-    await new Promise(r => setTimeout(r, 900)) // simulated auth
-    setLoading(false)
-    onSuccess()
+  const validateVerify = () => {
+    const e = {}
+    if (!form.otp) e.otp = 'OTP kodu gerekli'
+    else if (!/^\d{6}$/.test(form.otp)) e.otp = '6 haneli kod girin'
+    return e
   }
 
-  const set = (k) => (e) => {
-    setForm(f => ({ ...f, [k]: e.target.value }))
-    if (errors[k]) setErrors(er => ({ ...er, [k]: '' }))
+  const parseApiResponse = async (res) => {
+    const text = await res.text()
+    try {
+      return text ? JSON.parse(text) : {}
+    } catch {
+      return { error: text || `HTTP ${res.status}` }
+    }
+  }
+
+  const requestOtp = async (e) => {
+    e.preventDefault()
+    const err = validateRequest()
+    if (Object.keys(err).length) { setErrors(err); return }
+
+    setLoading(true)
+    setErrors({})
+    setSuccessMessage('')
+
+    try {
+      const res = await fetch(`${apiBase}/api/auth/request-otp`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: form.phone })
+      })
+      const data = await parseApiResponse(res)
+      if (!res.ok) throw new Error(data.error || `OTP isteği başarısız (status ${res.status})`)
+
+      const message = data.debugOtp
+        ? `Demo numara için OTP: ${data.debugOtp}`
+        : 'OTP WhatsApp üzerinden gönderildi. Lütfen kodu girin.'
+
+      setSuccessMessage(message)
+      setForm((f) => ({ ...f, step: 'verify' }))
+    } catch (error) {
+      setErrors({ phone: error.message })
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const verifyOtp = async (e) => {
+    e.preventDefault()
+    const err = validateVerify()
+    if (Object.keys(err).length) { setErrors(err); return }
+
+    setLoading(true)
+    setErrors({})
+
+    try {
+      const res = await fetch(`${apiBase}/api/auth/verify-otp`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: form.phone, otp: form.otp })
+      })
+      const data = await parseApiResponse(res)
+      if (!res.ok) throw new Error(data.error || `OTP doğrulama başarısız (status ${res.status})`)
+
+      localStorage.setItem('randevula_token', data.token)
+      onLogin()
+    } catch (error) {
+      setErrors({ otp: error.message })
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const setField = (field) => (e) => {
+    setForm((f) => ({ ...f, [field]: e.target.value }))
+    if (errors[field]) setErrors((prev) => ({ ...prev, [field]: '' }))
   }
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit} noValidate>
+    <form className={styles.form} onSubmit={form.step === 'request' ? requestOtp : verifyOtp} noValidate>
       <Input
-        label="E-posta"
-        id="email"
-        type="email"
-        placeholder="ornek@isletme.com"
-        value={form.email}
-        onChange={set('email')}
-        error={errors.email}
-        icon={<i className="ti ti-mail" />}
-        autoComplete="email"
+        label="Telefon numarası"
+        id="phone"
+        type="tel"
+        placeholder="+905321234567"
+        value={form.phone}
+        onChange={setField('phone')}
+        error={errors.phone}
+        icon={<i className="ti ti-phone" />}
+        autoComplete="tel"
       />
-      <Input
-        label="Şifre"
-        id="password"
-        type="password"
-        placeholder="••••••••"
-        value={form.password}
-        onChange={set('password')}
-        error={errors.password}
-        icon={<i className="ti ti-lock" />}
-        autoComplete="current-password"
-      />
-      <div className={styles.forgotRow}>
-        <a href="#" className={styles.forgot}>Şifremi unuttum</a>
-      </div>
+
+      {form.step === 'verify' && (
+        <Input
+          label="OTP kodu"
+          id="otp"
+          type="text"
+          placeholder="123456"
+          value={form.otp}
+          onChange={setField('otp')}
+          error={errors.otp}
+          icon={<i className="ti ti-key" />}
+          maxLength={6}
+        />
+      )}
+
+      {successMessage && <p className={styles.success}>{successMessage}</p>}
+
       <Button type="submit" fullWidth size="md" disabled={loading}>
         {loading
-          ? <><i className="ti ti-loader-2" style={{ animation: 'spin 1s linear infinite' }} /> Giriş yapılıyor...</>
-          : 'Giriş yap'}
+          ? <><i className="ti ti-loader-2" style={{ animation: 'spin 1s linear infinite' }} /> İşlem yapılıyor...</>
+          : form.step === 'request' ? 'OTP gönder' : 'OTP doğrula'}
       </Button>
+
+      {form.step === 'verify' && (
+        <button type="button" className={styles.secondaryButton} onClick={() => setForm((f) => ({ ...f, step: 'request', otp: '' }))}>
+          Telefon numarasını değiştirmek istiyorum
+        </button>
+      )}
     </form>
   )
 }
 
-/* ─── Main ─── */
 export default function Login() {
   const navigate = useNavigate()
-  const [whatsappApi, setWhatsappApi] = useState('')
-  const [googleApi, setGoogleApi] = useState('')
 
   const handleSuccess = () => navigate('/panel')
 
   return (
     <div className={styles.page}>
-      {/* Left panel */}
       <div className={styles.left}>
         <Link to="/" className={styles.backLink}>
           <i className="ti ti-arrow-left" /> Ana sayfa
@@ -128,59 +196,17 @@ export default function Login() {
         </div>
       </div>
 
-      {/* Right panel */}
       <div className={styles.right}>
         <div className={styles.formCard}>
           <div className={styles.formBody}>
             <div className={styles.formHead}>
-              <h3>Hesabınıza giriş yapın</h3>
-              <p>İşletme panelinize erişin</p>
+              <h3>Telefon ile giriş yap</h3>
+              <p>Kullanıcı numarasını gir ve WhatsApp’tan hızlıca OTP al.</p>
             </div>
-
-            <LoginForm onSuccess={handleSuccess} />
-
-            <div className={styles.integration}>
-              <div className={styles.integrationTitle}>API entegrasyonları</div>
-              <Input
-                label="WhatsApp API"
-                id="whatsapp-api"
-                type="text"
-                placeholder="WhatsApp API URL veya token"
-                value={whatsappApi}
-                onChange={(e) => setWhatsappApi(e.target.value)}
-                icon={<i className="ti ti-brand-whatsapp" />}
-                hint={whatsappApi ? 'Girildi' : 'Girilmadi'}
-              />
-              <p className={`${styles.apiStatus} ${whatsappApi ? styles.apiActive : styles.apiInactive}`}>
-                WhatsApp API {whatsappApi ? 'girildi' : 'girilmedi'}
-              </p>
-              <Input
-                label="Google Takvim API"
-                id="google-api"
-                type="text"
-                placeholder="Google Takvim API anahtarı"
-                value={googleApi}
-                onChange={(e) => setGoogleApi(e.target.value)}
-                icon={<i className="ti ti-brand-google" />}
-                hint={googleApi ? 'Girildi' : 'Girilmadi'}
-              />
-              <p className={`${styles.apiStatus} ${googleApi ? styles.apiActive : styles.apiInactive}`}>
-                Google Takvim API {googleApi ? 'girildi' : 'girilmedi'}
-              </p>
+            <LoginForm onLogin={handleSuccess} />
+            <div className={styles.terms}>
+              Bu uygulama demo amaçlıdır. Gerçek üretim için WhatsApp Cloud API erişimi ve onaylı şablon gereklidir.
             </div>
-
-            <div className={styles.divider}>
-              <hr /><span>ya da</span><hr />
-            </div>
-
-            <Button
-              variant="whatsapp"
-              fullWidth
-              icon={<i className="ti ti-brand-whatsapp" />}
-              onClick={handleSuccess}
-            >
-              WhatsApp ile giriş yap
-            </Button>
           </div>
         </div>
       </div>
